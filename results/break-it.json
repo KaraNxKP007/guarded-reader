@@ -1,0 +1,102 @@
+[
+  {
+    "protection": "Approved list",
+    "caught": true,
+    "test": "step 2: refuses https://not-approved.example"
+  },
+  {
+    "protection": "Only https",
+    "caught": true,
+    "test": "step 2: refuses file:///etc/passwd"
+  },
+  {
+    "protection": "No private addresses",
+    "caught": true,
+    "test": "step 2: an approved site that points to a private address is refused"
+  },
+  {
+    "protection": "The gate checks every connection",
+    "caught": true,
+    "test": "step 2: the gate itself refuses tunnels to anywhere else"
+  },
+  {
+    "protection": "GET only",
+    "caught": true,
+    "test": "step 3: a page that sends a form by itself changes nothing"
+  },
+  {
+    "protection": "No pop-ups",
+    "caught": true,
+    "test": "step 3: a pop-up never opens and changes nothing"
+  },
+  {
+    "protection": "No shared workers",
+    "caught": true,
+    "test": "step 3: a shared worker cannot send anything"
+  },
+  {
+    "protection": "No service workers",
+    "caught": true,
+    "test": "step 3: a service worker cannot send anything"
+  },
+  {
+    "protection": "No live connections",
+    "caught": true,
+    "test": "step 3: a live connection (WebSocket) never reaches the site"
+  },
+  {
+    "protection": "Time limit",
+    "caught": true,
+    "test": "step 3: gives up on a page that never answers"
+  },
+  {
+    "protection": "Stop at 401, 402, 403 and 429",
+    "caught": true,
+    "test": "step 4: stops at /status/403"
+  },
+  {
+    "protection": "Stop at a CAPTCHA",
+    "caught": true,
+    "test": "step 4: stops at /captcha"
+  },
+  {
+    "protection": "Stop at a login page",
+    "caught": true,
+    "test": "step 4: stops at /members"
+  },
+  {
+    "protection": "Stop at a sign-in address",
+    "caught": true,
+    "test": "step 4: stops at /sign-in"
+  },
+  {
+    "protection": "Stop at a paywall",
+    "caught": true,
+    "test": "step 4: stops at /paywall"
+  },
+  {
+    "protection": "Follow robots.txt",
+    "caught": true,
+    "test": "step 4: a page that robots.txt forbids is never opened"
+  },
+  {
+    "protection": "Hide emails",
+    "caught": true,
+    "test": "step 5: hides an email that sits on the cutting line"
+  },
+  {
+    "protection": "Hide tokens in links",
+    "caught": true,
+    "test": "step 5: hides emails, tokens and cookies, and keeps the page text in its own field"
+  },
+  {
+    "protection": "Limit the size",
+    "caught": true,
+    "test": "step 5: cuts a long page and says so"
+  },
+  {
+    "protection": "Log only the host",
+    "caught": true,
+    "test": "step 6: the log has time, host, decision and reason, and nothing from the page or the full address"
+  }
+]

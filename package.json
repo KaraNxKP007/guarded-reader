@@ -1,0 +1,23 @@
+{
+  "name": "guarded-reader",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Learning project: an MCP server that lets an AI read approved web pages through a real browser, with safety checks before and after every read.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "playwright install chromium",
+    "test": "node --test --test-concurrency=1 --test-timeout=30000",
+    "demo": "node scripts/demo.js",
+    "read": "node scripts/read.js",
+    "break-it": "node scripts/break-it.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "playwright": "1.63.0",
+    "zod": "4.6.7"
+  }
+}

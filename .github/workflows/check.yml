@@ -1,0 +1,22 @@
+# Runs on every push: all tests, the "break it" check, and one read of a real website.
+name: check
+on: push
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GUARDED_READER_NO_SANDBOX: '1'   # GitHub's Linux machines do not let Chromium start its sandbox
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: npm run break-it
+      - run: npm run demo
+      - run: npm run read -- https://example.com

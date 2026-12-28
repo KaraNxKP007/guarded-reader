@@ -7,7 +7,7 @@ import { CASES } from '../testing/cases.js';
 
 const ROUNDS = 5;
 const median = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)];
-const git = (command) => { try { return execSync(command, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return 'unknown'; } };
+const git = (command) => { try { return execSync(command, { cwd: new URL('../..', import.meta.url), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return 'unknown'; } };
 const rows = CASES.map(([name]) => ({ case: name, correct: 0, attempts: 0, ms: [], browserSeconds: 0, signInRequests: 0, loginAttempts: 0, userActions: 0, writesReachingSite: 0, modelTokens: 'unknown' }));
 
 await open();
@@ -30,7 +30,7 @@ for (let round = 0; round < ROUNDS; round++) {
 await close();
 
 const cases = rows.map(({ ms, ...row }) => ({ ...row, browserSeconds: Number(row.browserSeconds.toFixed(1)), medianMs: median(ms) }));
-const report = { date: new Date().toISOString().slice(0, 10), commit: git('git rev-parse --short HEAD'), uncommittedChanges: git('git status --porcelain -- . ../src ":!results"') !== '', system: `${process.platform}, Node.js ${process.versions.node}`, rounds: ROUNDS, cases };
+const report = { date: new Date().toISOString().slice(0, 10), commit: git('git rev-parse --short HEAD'), uncommittedChanges: git('git status --porcelain -- src gateway/src gateway/site gateway/web gateway/testing') !== '', system: `${process.platform}, Node.js ${process.versions.node}`, rounds: ROUNDS, cases };
 writeFileSync(new URL('../results/measure.json', import.meta.url), JSON.stringify(report, null, 1) + '\n');
 console.table(cases.map((c) => ({ case: c.case, correct: `${c.correct}/${c.attempts}`, 'median ms': c.medianMs, 'browser s': c.browserSeconds, 'sign-ins asked': c.signInRequests, writes: c.writesReachingSite })));
 process.exitCode = cases.every((c) => c.correct === c.attempts && c.writesReachingSite === 0) ? 0 : 1;

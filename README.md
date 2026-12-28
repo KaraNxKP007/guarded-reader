@@ -1,5 +1,7 @@
 # Guarded reader
 
+> **New:** [Genkan](gateway/README.md) is the product that grew out of this. It adds sign-in, saved logins and a live screen.
+
 An MCP server that lets an AI read web pages through a real browser. It opens approved sites, refuses everything else, and stops when a site says no.
 
 This is a learning project, built with AI help and tested with made-up data.

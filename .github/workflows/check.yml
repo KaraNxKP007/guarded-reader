@@ -1,4 +1,4 @@
-# Runs on every push: all tests, the "break it" check, and one read of a real website.
+# Runs on every push: all tests and "break it" checks, for the guarded reader and for Genkan, and one read of a real website.
 name: check
 on: push
 permissions:
@@ -18,5 +18,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - run: npm run break-it
+      - run: npm run gateway:test
+      - run: npm run gateway:break-it
       - run: npm run demo
       - run: npm run read -- https://example.com

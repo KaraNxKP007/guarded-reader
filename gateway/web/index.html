@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Genkan</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ffcf3f'/%3E%3Cpath d='M3 14V3h10v11M8 3v11' fill='none' stroke='%2315161a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/web/base.css">
+<link rel="stylesheet" href="/web/app.css">
+
+<main id="gate" hidden>
+  <div>
+    <div class="door" id="gate-door" data-state="shut"><div class="frame"><i></i><i></i></div></div>
+    <h1 id="gate-title">Genkan</h1>
+    <p id="gate-text"></p>
+    <button class="main" id="gate-button">Open with your passkey</button>
+    <p id="gate-say" role="status"></p>
+  </div>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <span class="mark"><i></i>Genkan</span>
+    <nav aria-label="Pages">
+      <button data-page="live" aria-current="page">Live</button>
+      <button data-page="agents">Agents</button>
+      <button data-page="lab">Test lab</button>
+    </nav>
+    <span id="now">No agent yet</span>
+  </header>
+
+  <div id="live">
+    <section class="field">
+      <div class="say" aria-live="polite">
+        <p class="asked" id="asked"></p>
+        <h1 id="headline"></h1>
+        <p id="why"></p>
+        <p id="next"></p>
+        <dl id="facts"></dl>
+      </div>
+      <ol class="doors" id="doors"></ol>
+    </section>
+    <div class="floor">
+      <section>
+        <div class="bar"><h2>Requests</h2><button id="follow" hidden>Follow live</button></div>
+        <ul id="runs"></ul>
+      </section>
+      <section>
+        <h2>What happened, step by step</h2>
+        <ol class="steps" id="steps"></ol>
+      </section>
+      <section class="sees" id="sees"></section>
+    </div>
+  </div>
+
+  <div class="sheet" id="agents" hidden>
+    <section>
+      <h1>Agents</h1>
+      <p>Each AI agent has its own key and its own login. A login you give to one agent never works for another.</p>
+      <ul class="rows" id="agent-list"></ul>
+      <h2>Sites that may be opened</h2>
+      <ul class="rows" id="site-list"></ul>
+    </section>
+    <section>
+      <h2>Connect an agent</h2>
+      <form class="line" id="add"><label>Name<input id="agent-name" maxlength="40" value="Claude Code" autocomplete="off"></label><button class="main">Create a key</button></form>
+      <div id="key" hidden>
+        <p>The key is shown only now. Choose one of these two.</p>
+        <div class="copy"><div class="bar"><h3>Claude Code: run this in a terminal</h3><button data-copy="cmd-code">Copy</button></div><pre id="cmd-code"></pre></div>
+        <div class="copy"><div class="bar"><h3>Claude Desktop: put this in claude_desktop_config.json</h3><button data-copy="cmd-desktop">Copy</button></div><pre id="cmd-desktop"></pre></div>
+      </div>
+      <p id="key-hint">Create a key, paste the command into Claude, and then ask: “Which meeting rooms are free tomorrow?”</p>
+    </section>
+  </div>
+
+  <div class="sheet" id="lab" hidden>
+    <section>
+      <h1>Break the website</h1>
+      <p>Room Board is our own mock website. Choose what goes wrong, then ask your agent again and watch the Live page.</p>
+      <ul class="faults" id="faults"></ul>
+    </section>
+    <section>
+      <div class="pair">
+        <div><div class="count" id="writes">0</div><p>bookings that reached the website. It must stay 0.</p></div>
+        <div><div class="count" id="attempts">0</div><p>logins typed into the website since the start.</p></div>
+      </div>
+      <h2>End the login from the website’s side</h2>
+      <p>The website forgets everyone. The next question must ask you to sign in again.</p>
+      <button id="sign-out">Sign everyone out</button>
+      <h2>Practice account</h2>
+      <pre id="account"></pre>
+    </section>
+  </div>
+</div>
+<script src="/passkey.js"></script>
+<script type="module" src="/web/app.js"></script>
+</html>

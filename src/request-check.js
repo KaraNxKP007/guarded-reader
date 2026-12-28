@@ -6,12 +6,12 @@ import { approvedSites, testSite } from './approved-sites.js';
 const no = (reason, host = 'unknown') => ({ ok: false, reason, host });
 
 // Looks only at the text of the address.
-export function checkUrl(text, { allowTestSite = false, sites = approvedSites } = {}) {
+export function checkUrl(text, { allowTestSite = false, testOrigin = testSite, sites = approvedSites } = {}) {
   let url;
   try { url = new URL(text); } catch { return no('this is not a valid web address'); }
   const host = url.hostname || 'none';
   if (url.username || url.password) return no('the address contains a user name or password', host);
-  if (allowTestSite && url.origin === testSite) return { ok: true, url, host };
+  if (allowTestSite && url.origin === testOrigin) return { ok: true, url, host };
   if (url.protocol !== 'https:') return no('only https addresses are allowed', host);
   if (!sites.includes(url.hostname)) return no('this site is not on the approved list', host);
   if (url.port) return no('only the normal https port is allowed', host);

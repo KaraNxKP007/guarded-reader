@@ -5,14 +5,14 @@ import http from 'node:http';
 import net from 'node:net';
 import { checkUrl, findPublicAddress } from './request-check.js';
 
-export async function startGate({ allowTestSite, sites, lookup } = {}) {
+export async function startGate({ allowTestSite, testOrigin, sites, lookup } = {}) {
   const refused = new Map();      // host -> reason
   const sockets = new Set();
   const refuse = (check, socket) => { refused.set(check.host, check.reason); socket.destroy(); };
 
   // Plain http. Only our own test site may use it.
   const server = http.createServer((req, res) => {
-    const check = checkUrl(req.url, { allowTestSite, sites });
+    const check = checkUrl(req.url, { allowTestSite, testOrigin, sites });
     if (!check.ok || check.url.protocol !== 'http:') return refuse({ reason: 'only https addresses are allowed', ...check }, req.socket);
     const { port, pathname, search } = check.url;
     const onward = http.request({ host: '127.0.0.1', port, path: pathname + search, method: req.method, headers: req.headers }, (answer) => {

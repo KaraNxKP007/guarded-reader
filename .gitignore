@@ -1,3 +1,4 @@
 node_modules/
 logs/
 .break-it/
+gateway/.data/

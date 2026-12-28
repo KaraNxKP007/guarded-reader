@@ -9,14 +9,23 @@
   },
   "scripts": {
     "setup": "playwright install chromium",
-    "test": "node --test --test-concurrency=1 --test-timeout=30000",
+    "test": "node --test --test-concurrency=1 --test-timeout=30000 \"test/*.test.js\"",
     "demo": "node scripts/demo.js",
     "read": "node scripts/read.js",
     "break-it": "node scripts/break-it.js",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "gateway": "node gateway/start.js",
+    "gateway:test": "node --test --test-timeout=120000 \"gateway/test/*.test.js\"",
+    "gateway:measure": "node gateway/scripts/measure.js",
+    "gateway:break-it": "node gateway/scripts/break-it.js"
   },
   "dependencies": {
+    "@fontsource-variable/instrument-sans": "6.0.0",
+    "@fontsource-variable/jetbrains-mono": "6.0.1",
     "@modelcontextprotocol/sdk": "1.32.3",
+    "@simplewebauthn/browser": "14.2.0",
+    "@simplewebauthn/server": "14.2.1",
+    "express": "5.3.0",
     "playwright": "1.63.0",
     "zod": "4.6.7"
   }

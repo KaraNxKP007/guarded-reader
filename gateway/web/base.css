@@ -1,0 +1,44 @@
+/* Colours, letters and the sliding doors. Shared by the live screen and the sign-in page. */
+@font-face{font-family:Text;src:url(/fonts/text.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%}
+@font-face{font-family:Mono;src:url(/fonts/mono.woff2) format("woff2");font-weight:100 800}
+:root{color-scheme:light;--ground:#fff;--ink:#15161a;--soft:#5d6068;--line:#dcdde0;--field:#ffcf3f;--field-line:#d9a800;--paper:#fffaf0;--red:#c3230f;--blue:#1b48c9;--quiet:#f5f5f3}
+*{box-sizing:border-box;min-width:0;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--ground);color:var(--ink);font:15px/1.5 Text,system-ui,sans-serif}
+h1,h2,h3{line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{min-height:40px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:4px;background:transparent;font-weight:600;cursor:pointer}
+button:hover{background:var(--ink);color:#fff}
+button.main{background:var(--ink);color:#fff}
+button.main:hover{background:#383a42}
+button.danger{border-color:var(--red);color:var(--red)}
+button.danger:hover{background:var(--red);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+input{display:block;width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;font-size:16px}
+label{font-weight:600}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mark{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;letter-spacing:-.02em}
+.mark i{width:22px;height:22px;border:2.5px solid;border-bottom:0;background:linear-gradient(currentColor,currentColor) center/2.5px 100% no-repeat}
+
+/* A door: a frame with two sliding paper panels. Open means the step passed. */
+.doors{display:flex;list-style:none;padding:0;position:relative}
+.door{flex:1;text-align:center;position:relative;padding-bottom:4px}
+.door .frame{position:relative;height:var(--tall,190px);width:min(74%,132px);margin:0 auto;border:5px solid var(--ink);border-bottom:0;overflow:hidden;background:var(--ink)}
+.door .frame i{position:absolute;inset-block:0;width:50%;transition:transform .32s cubic-bezier(.3,.8,.3,1);border:1.5px solid var(--ink);
+  background:repeating-linear-gradient(0deg,transparent 0 22px,#15161a55 22px 23.5px),linear-gradient(90deg,transparent calc(50% - .75px),#15161a55 0 calc(50% + .75px),transparent 0),var(--paper)}
+.door .frame i:first-child{left:0}.door .frame i:nth-child(2){right:0}
+.door h3::before{content:"";display:block;height:5px;margin-bottom:10px;background:var(--ink)}
+.door[data-state=ahead] h3::before{background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 14px)}
+.door[data-state=ahead] .frame{opacity:.42}
+.door[data-state=done] .frame i:first-child,.door[data-state=partial] .frame i:first-child{transform:translateX(-80%)}
+.door[data-state=done] .frame i:nth-child(2),.door[data-state=partial] .frame i:nth-child(2){transform:translateX(80%)}
+.door[data-state=working] .frame i:first-child{transform:translateX(-22%)}.door[data-state=working] .frame i:nth-child(2){transform:translateX(22%)}
+.door[data-state=stopped] .frame i{background-color:var(--red)}
+.door[data-state=needs-you] .frame i{background-color:var(--blue)}
+.door[data-state=partial] .frame{background:repeating-linear-gradient(45deg,var(--ink) 0 9px,var(--red) 9px 14px)}
+.door h3{font-size:15px;letter-spacing:0}
+.door p{font:12.5px/1.4 Mono,monospace}
+pre,time,dd,.door p{font-variant-ligatures:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -1,0 +1,74 @@
+[
+ {
+  "protection": "A gap is never \"free\"",
+  "caught": true
+ },
+ {
+  "protection": "The page must show the right day",
+  "caught": true
+ },
+ {
+  "protection": "Every announced room must be there",
+  "caught": true
+ },
+ {
+  "protection": "An error page is not an empty schedule",
+  "caught": true
+ },
+ {
+  "protection": "A login belongs to one agent",
+  "caught": true
+ },
+ {
+  "protection": "The locked login is tied to its agent",
+  "caught": true
+ },
+ {
+  "protection": "A saved login expires",
+  "caught": true
+ },
+ {
+  "protection": "A login removed during a read stops the answer",
+  "caught": true
+ },
+ {
+  "protection": "The website's own sign-out is noticed",
+  "caught": true
+ },
+ {
+  "protection": "A link expires",
+  "caught": true
+ },
+ {
+  "protection": "The passkey is checked",
+  "caught": true
+ },
+ {
+  "protection": "Only the browser that approved may go on",
+  "caught": true
+ },
+ {
+  "protection": "Only the rooms page proves a login",
+  "caught": true
+ },
+ {
+  "protection": "The reading browser cannot send",
+  "caught": true
+ },
+ {
+  "protection": "The screen needs the passkey",
+  "caught": true
+ },
+ {
+  "protection": "Only one owner",
+  "caught": true
+ },
+ {
+  "protection": "Other websites are turned away",
+  "caught": true
+ },
+ {
+  "protection": "The sign-in link stays out of the log",
+  "caught": true
+ }
+]
